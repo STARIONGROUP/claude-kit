@@ -47,6 +47,7 @@ var rules = new List<Rule>
 {
     new("ERROR", "ViewModel uses NavigationManager or IJSRuntime: the component navigates and calls JS", path => path.Contains("/ViewModel/") && path.EndsWith(".cs"), new Regex(@"\b(NavigationManager|IJSRuntime)\b")),
     new("WARN", "ViewModel holds search, filter, sort or paging state: it belongs to the view", path => path.Contains("/ViewModel/") && !path.Contains(".Tests/") && path.EndsWith(".cs"), new Regex(@"\b(SearchText|FilterText|SortOrder|PageSize|PageIndex|CurrentPage)\b")),
+    new("WARN", "view reads the clock or humanizes: build the text in a row ViewModel", path => path.EndsWith(".razor") || path.EndsWith(".razor.cs"), new Regex(@"\bTimeProvider\b|\.Humanize\(")),
     new("ERROR", "manual StateHasChanged: the reactive base class re-renders", path => path.EndsWith(".razor") || path.EndsWith(".razor.cs"), new Regex(@"\bStateHasChanged\s*\(")),
     new("WARN", "event bound to a ViewModel member: bind a component handler that calls the ViewModel", path => path.EndsWith(".razor"), new Regex(@"On[A-Z]\w*=""this\.ViewModel\.")),
     new("ERROR", "inline comment: rename, extract, or move the reason to the XML doc or the PR", path => path.EndsWith(".cs") || path.EndsWith(".razor") || path.EndsWith(".css") || path.EndsWith(".js"), new Regex(@"(^|[\s;{}])//(?!/)|@\*|/\*")),
@@ -94,7 +95,7 @@ Environment.Exit(errorCount == 0 ? 0 : 1);
 
 static bool IsChecked(string path) => path.EndsWith(".cs") || path.EndsWith(".razor") || path.EndsWith(".css") || path.EndsWith(".js");
 
-static bool IsHeaderLine(string text) => Regex.IsMatch(text, @"^\s*//\s*(-{10,}|<copyright|</copyright>|Copyright|SPDX-License-Identifier|$)") || Regex.IsMatch(text, @"^\s*///");
+static bool IsHeaderLine(string text) => Regex.IsMatch(text, @"^\s*//\s*(-{10,}|<copyright|</copyright>|Copyright|SPDX-License-Identifier|$)") || Regex.IsMatch(text, @"^\s*///") || Regex.IsMatch(text, @"^\s*(@\*|/\*)\s*-{10,}\s*$");
 
 static IEnumerable<AddedLine> ParseAddedLines(string diff)
 {

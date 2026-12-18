@@ -21,7 +21,7 @@ Where this skill and those files disagree, the repository files win.
 
 ### 2. Apply the rules reviewers flag most
 
-- **The ViewModel does the work; the view binds and navigates.** State, commands, `CanX` enable rules (from `Command.CanExecute`), `IsBusy` (from `Command.IsExecuting`), `Errors` and navigation targets live in the ViewModel, which is tested without bUnit.
+- **The ViewModel does the work; the view binds and navigates.** State, commands, `CanX` enable rules (from `Command.CanExecute`), `IsBusy` (from `Command.IsExecuting`), `Errors` and navigation targets live in the ViewModel, which is tested without bUnit. A table row binds a row ViewModel with its text and links; a context shared by a page and its header is opened once by the page into a scoped ViewModel.
 - **No `NavigationManager`, `IJSRuntime`, focus, clipboard or toast in a ViewModel.** The component navigates; the ViewModel exposes the target or raises an `Interaction`.
 - **Search, filters, sort and paging belong to the view.** A list ViewModel holds the rows (DynamicData `SourceList`), the CRUD commands, `IsBusy` and `Errors`; services return the whole list.
 - **Every subscription and command is disposed** through `DisposableViewModel.Disposables`; every command handles `ThrownExceptions`.

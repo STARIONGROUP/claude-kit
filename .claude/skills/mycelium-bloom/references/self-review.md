@@ -10,6 +10,9 @@ Read the diff as a reviewer would, after the mechanical check. Each line is a qu
 - Are all subscriptions and commands in `Disposables`?
 - Are errors shown in two places exposed as two lists by the ViewModel, not split in code-behind?
 - Does a navigation target come from ViewModel state rather than from re-parsed user input?
+- Does a table row bind a row ViewModel that holds its text (one `now`, invariant culture) and its links, with no `TimeProvider` or `Humanize` in the page?
+- Is a context shared by a page and its header opened once by the page into a scoped ViewModel that the header only reads?
+- Does the ViewModel catch what `Execute().ToTask()` would rethrow, and does a return address carry every parameter the page needs?
 - Does a list ViewModel hold only rows, commands, `IsBusy` and `Errors` (no search text, filter, sort, page or display text)?
 - Is a created item added to the existing source list instead of reloading the list?
 - Is the constructor at seven parameters or fewer?
